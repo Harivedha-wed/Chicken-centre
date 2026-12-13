@@ -1,0 +1,51 @@
+:root {
+  --charcoal: #1f2328;
+  --green: #2e7d32;
+  --orange: #f57c00;
+  --bg: #f4f5f7;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--charcoal); }
+header {
+  background: var(--charcoal); color: #fff; padding: 14px 20px;
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+  align-items: center; position: sticky; top: 0; z-index: 10;
+}
+header nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+header nav button { background: none; border: 0; color: #fff; font-size: 15px; cursor: pointer; }
+main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.hero {
+  background: linear-gradient(135deg, var(--charcoal), var(--green));
+  color: #fff; border-radius: 16px; padding: 32px; margin-bottom: 20px;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.btn {
+  border: 0; border-radius: 10px; padding: 10px 16px; font-size: 15px;
+  cursor: pointer; background: #e8eaed; color: var(--charcoal);
+}
+.btn.primary { background: var(--orange); color: #fff; }
+.btn.green { background: var(--green); color: #fff; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+input, select, textarea {
+  width: 100%; padding: 10px; border: 1px solid #d0d4da; border-radius: 10px;
+  font-size: 15px; margin: 6px 0; font-family: inherit;
+}
+.row { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.stepper { display: flex; align-items: center; gap: 10px; }
+.muted { color: #6b7280; font-size: 14px; }
+.error { color: #c62828; }
+.pill {
+  display: inline-block; padding: 4px 10px; border-radius: 99px;
+  background: #e8f5e9; color: var(--green); font-size: 13px; text-transform: capitalize;
+}
+.pill.bad { background: #fdecea; color: #c62828; }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stat strong { display: block; font-size: 24px; }
+.order { margin-bottom: 14px; }
+.order ul { padding-left: 18px; }
+.login { min-height: 100vh; display: grid; place-items: center; }
+.login form { width: 340px; }
+.call { color: #fff; text-decoration: none; border: 1px solid #fff; padding: 6px 12px; border-radius: 10px; }
+@media (max-width: 600px) { main { padding: 12px; } .hero { padding: 22px; } }
