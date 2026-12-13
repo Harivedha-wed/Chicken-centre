@@ -1,11 +1,48 @@
 {
-  "version": 2,
-  "installCommand": "npm ci --prefix server && npm ci --prefix client && npm ci --prefix admin",
-  "buildCommand": "npm --prefix server run migrate && npm --prefix client run build && npm --prefix admin run build -- --base=/admin/ --outDir=../client/dist/admin --emptyOutDir",
-  "outputDirectory": "client/dist",
-  "functions": {
-    "api/[...path].js": {
-      "includeFiles": "server/src/**"
+  "services": {
+    "admin": {
+      "root": "admin",
+      "framework": "vite"
+    },
+    "client": {
+      "root": "client",
+      "framework": "vite"
+    },
+    "server": {
+      "root": "server",
+      "framework": "express"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": {
+        "service": "admin"
+      }
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": {
+        "service": "admin"
+      }
+    },
+    {
+      "source": "/api",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "client"
+      }
+    }
+  ]
 }
