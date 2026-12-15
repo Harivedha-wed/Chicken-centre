@@ -1,8 +1,0 @@
-{
-  "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "https://chicken-centre-server-kappa.vercel.app/api/:path*"
-    }
-  ]
-}

@@ -2,7 +2,6 @@ node_modules/
 dist/
 coverage/
 *.log
-.vercel/
 .env
 .env.*
 !.env.example
